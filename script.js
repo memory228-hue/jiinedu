@@ -1,7 +1,8 @@
 /* ==========================================================================
-   지인교육연구소 · 지인아틀리에 — 인터랙션 스크립트
-   - 모바일 메뉴 · 대상 탭(학부모/기관) · FAQ 아코디언 · 모달(문의/제안)
-   - 문구 복사 · 스크롤 등장 효과 · 현재 섹션 내비게이션
+   지인교육연구소 | JIIN EDUCATION LAB — 홈페이지 v2 인터랙션 스크립트
+   - 모바일 메뉴 · FAQ 아코디언 · 프로그램 상세 모달
+   - 상담 예약 양식 / 기관 강의 의뢰 양식 (문구 복사 → 카카오톡·전화)
+   - 문구 복사 + 토스트 · 스크롤 등장 효과 · 현재 섹션 내비게이션
    ========================================================================== */
 (function () {
   'use strict';
@@ -45,55 +46,16 @@
       });
     });
 
-    // 메뉴 바깥 클릭 시 닫기
     document.addEventListener('click', function (e) {
       if (!menuOpen) return;
       if (mobileMenu.contains(e.target) || navToggle.contains(e.target)) return;
       setMenu(false);
     });
 
-    // 넓은 화면으로 돌아가면 닫기
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 980 && menuOpen) setMenu(false);
+      if (window.innerWidth > 1080 && menuOpen) setMenu(false);
     });
   }
-
-  /* ---------- 대상 탭 (학부모 / 기관·학교) ---------- */
-  var audTabs = Array.prototype.slice.call(document.querySelectorAll('.aud-tab'));
-  var audPanels = Array.prototype.slice.call(document.querySelectorAll('.aud-panel'));
-
-  function selectAudience(aud, focusTab) {
-    audTabs.forEach(function (tab) {
-      var active = tab.dataset.aud === aud;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
-      tab.tabIndex = active ? 0 : -1;
-      if (active && focusTab) tab.focus();
-    });
-    audPanels.forEach(function (panel) {
-      var active = panel.dataset.aud === aud;
-      if (active) {
-        panel.hidden = false;
-      } else {
-        panel.hidden = true;
-      }
-    });
-    document.body.dataset.audience = aud;
-  }
-
-  audTabs.forEach(function (tab, index) {
-    tab.addEventListener('click', function () {
-      selectAudience(tab.dataset.aud, false);
-    });
-    tab.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      var dir = e.key === 'ArrowRight' ? 1 : -1;
-      var next = audTabs[(index + dir + audTabs.length) % audTabs.length];
-      selectAudience(next.dataset.aud, true);
-    });
-  });
-  if (audTabs.length) selectAudience('parent', false);
 
   /* ---------- FAQ 아코디언 ---------- */
   var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
@@ -167,22 +129,16 @@
   }
 
   document.addEventListener('click', function (e) {
-    var card = e.target.closest ? e.target.closest('.program-card[data-program]') : null;
-    if (card) {
+    var programTrigger = e.target.closest ? e.target.closest('[data-program]') : null;
+    if (programTrigger) {
       e.preventDefault();
-      openProgram(card.getAttribute('data-program'));
+      openProgram(programTrigger.getAttribute('data-program'));
       return;
     }
     var jumper = e.target.closest ? e.target.closest('[data-booking-jump]') : null;
     if (jumper) {
       e.preventDefault();
       jumpToBooking(jumper.getAttribute('data-booking-jump'));
-      return;
-    }
-    var opener = e.target.closest ? e.target.closest('[data-modal-open]') : null;
-    if (opener) {
-      e.preventDefault();
-      openModal(opener.getAttribute('data-modal-open'));
       return;
     }
     var closer = e.target.closest ? e.target.closest('[data-modal-close]') : null;
@@ -233,7 +189,7 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(function () {
       toast.classList.remove('is-visible');
-    }, 3200);
+    }, 3600);
   }
 
   function legacyCopy(text) {
@@ -251,33 +207,41 @@
     return ok;
   }
 
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { done(true); },
+        function () { done(legacyCopy(text)); }
+      );
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-copy-target]') : null;
     if (!btn) return;
     var source = document.querySelector(btn.getAttribute('data-copy-target'));
     if (!source) return;
     var text = source.textContent.replace(/^\s+|\s+$/g, '');
-    var toastMessage = btn.getAttribute('data-toast') || '복사했어요.';
+    var toastMessage = btn.getAttribute('data-toast') || '복사했습니다.';
 
-    function done(ok) {
+    copyText(text, function (ok) {
       showToast(ok ? toastMessage : '복사가 되지 않으면 문구를 길게 눌러 직접 복사해 주세요.');
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
-    } else {
-      done(legacyCopy(text));
-    }
+    });
   });
 
-  /* ---------- 프로그램(상담 메뉴) 상세 모달 ---------- */
+  /* ---------- 프로그램 상세 모달 ---------- */
   var programModal = document.getElementById('program-modal');
   var programDetails = Array.prototype.slice.call(document.querySelectorAll('.program-detail'));
 
   var PROGRAM_SELECT_MAP = {
+    coaching: '코어 기질',
     early: '얼리 기질',
     core: '코어 기질',
     learning: '학습 설계(웩슬러 포함)',
+    readiness: '코어 기질',
+    fit: '코어 기질',
     social: '사회성/상담 · 아틀리에'
   };
 
@@ -326,15 +290,11 @@
       }
     }, reduceMotion ? 0 : 500);
     if (program && map[program]) {
-      showToast('예약 양식에 ‘' + map[program] + '’을 채워 두었어요.');
+      showToast('예약 양식에 ‘' + map[program] + '’을 채워 두었습니다.');
     }
   }
 
-  /* ---------- 상담 예약 양식 ---------- */
-  var bookingForm = document.getElementById('booking-form');
-  var bookingResult = document.getElementById('booking-result');
-  var bookingOutput = document.getElementById('booking-output');
-
+  /* ---------- 공통: 폼 문구 정리 ---------- */
   function cleanField(value, keepLines) {
     var text = String(value == null ? '' : value).trim();
     if (keepLines) {
@@ -343,32 +303,38 @@
     return text.replace(/\s+/g, ' ').trim();
   }
 
+  function fieldValue(id, keepLines) {
+    var el = document.getElementById(id);
+    return el ? cleanField(el.value, keepLines) : '';
+  }
+
+  /* ---------- 상담 예약 양식 ---------- */
+  var bookingForm = document.getElementById('booking-form');
+  var bookingResult = document.getElementById('booking-result');
+  var bookingOutput = document.getElementById('booking-output');
+
   function buildBookingText() {
-    function val(id, keepLines) {
-      var el = document.getElementById(id);
-      return el ? cleanField(el.value, keepLines) : '';
-    }
     return [
-      '[지인에듀 상담 예약 신청]',
-      '아이 이름: ' + (val('booking-name') || '-'),
-      '나이(개월수): ' + (val('booking-age') || '-'),
-      '보호자 연락처: ' + (val('booking-phone') || '-'),
-      '희망 프로그램: ' + (val('booking-program') || '-'),
-      '가장 고민되는 부분: ' + (val('booking-concern', true) || '-')
+      '[지인교육연구소 상담 예약 신청]',
+      '아이 이름: ' + (fieldValue('booking-name') || '-'),
+      '나이(개월수): ' + (fieldValue('booking-age') || '-'),
+      '보호자 연락처: ' + (fieldValue('booking-phone') || '-'),
+      '희망 프로그램: ' + (fieldValue('booking-program') || '-'),
+      '가장 고민되는 부분: ' + (fieldValue('booking-concern', true) || '-')
     ].join('\n');
   }
 
   function handleBookingSubmit(e) {
     if (e) e.preventDefault();
     if (!bookingForm) return;
-    var requiredAny = ['booking-name', 'booking-age', 'booking-phone', 'booking-program', 'booking-concern']
+    var anyFilled = ['booking-name', 'booking-age', 'booking-phone', 'booking-program', 'booking-concern']
       .map(function (id) {
         var el = document.getElementById(id);
         return el ? el.value.trim() : '';
       })
       .some(function (v) { return v !== ''; });
 
-    if (!requiredAny) {
+    if (!anyFilled) {
       showToast('아이 이름과 고민되는 부분을 먼저 적어 주세요.');
       var nameEl = document.getElementById('booking-name');
       if (nameEl) nameEl.focus();
@@ -379,23 +345,69 @@
     if (bookingOutput) bookingOutput.textContent = text;
     if (bookingResult) bookingResult.hidden = false;
 
-    function finish(ok) {
+    copyText(text, function (ok) {
       showToast(ok
-        ? '신청 내용을 복사했어요. 카카오톡 채널에 붙여넣어 보내 주세요.'
+        ? '신청 내용을 복사했습니다. 카카오톡 1:1 채팅에 붙여넣어 보내 주세요.'
         : '복사가 막혀 있어요. 아래 문구를 길게 눌러 직접 복사해 주세요.');
       if (bookingResult && bookingResult.scrollIntoView) {
         bookingResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
       }
-    }
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(legacyCopy(text)); });
-    } else {
-      finish(legacyCopy(text));
-    }
+    });
   }
 
   if (bookingForm) bookingForm.addEventListener('submit', handleBookingSubmit);
+
+  /* ---------- 기관 강의 의뢰 양식 ---------- */
+  var orgForm = document.getElementById('org-form');
+  var orgResult = document.getElementById('org-result');
+  var orgOutput = document.getElementById('org-output');
+
+  function buildOrgText() {
+    return [
+      '[지인교육연구소 기관 강의 의뢰]',
+      '기관명: ' + (fieldValue('org-agency') || '-'),
+      '담당자: ' + (fieldValue('org-manager') || '-'),
+      '연락처: ' + (fieldValue('org-contact') || '-'),
+      '대상 / 인원: ' + (fieldValue('org-audience') || '-'),
+      '회차: ' + (fieldValue('org-session') || '-'),
+      '희망 일정: ' + (fieldValue('org-schedule') || '-'),
+      '강의 분야: ' + (fieldValue('org-field') || '-'),
+      '요청 내용: ' + (fieldValue('org-note', true) || '-')
+    ].join('\n');
+  }
+
+  function handleOrgSubmit(e) {
+    if (e) e.preventDefault();
+    if (!orgForm) return;
+    var anyFilled = ['org-agency', 'org-manager', 'org-contact', 'org-audience', 'org-session', 'org-schedule', 'org-field', 'org-note']
+      .map(function (id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      })
+      .some(function (v) { return v !== ''; });
+
+    if (!anyFilled) {
+      showToast('기관명과 담당자, 희망 일정을 먼저 적어 주세요.');
+      var agencyEl = document.getElementById('org-agency');
+      if (agencyEl) agencyEl.focus();
+      return;
+    }
+
+    var text = buildOrgText();
+    if (orgOutput) orgOutput.textContent = text;
+    if (orgResult) orgResult.hidden = false;
+
+    copyText(text, function (ok) {
+      showToast(ok
+        ? '의뢰 내용을 복사했습니다. 카카오톡 1:1 채팅이나 전화로 보내 주세요.'
+        : '복사가 막혀 있어요. 아래 문구를 길게 눌러 직접 복사해 주세요.');
+      if (orgResult && orgResult.scrollIntoView) {
+        orgResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    });
+  }
+
+  if (orgForm) orgForm.addEventListener('submit', handleOrgSubmit);
 
   /* ---------- 스크롤 등장 효과 ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
@@ -407,7 +419,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
 
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
@@ -436,7 +448,6 @@
 
     navSections.forEach(function (section) { spyObserver.observe(section); });
 
-    // 화면 끝까지 내려가면 '문의' 활성화
     window.addEventListener('scroll', function () {
       var atBottom = window.innerHeight + window.scrollY >= docEl.scrollHeight - 4;
       if (atBottom) setActiveNav('contact');
