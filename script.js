@@ -1,7 +1,7 @@
 /* ==========================================================================
    지인교육연구소 | JIIN EDUCATION LAB — 홈페이지 v2 인터랙션 스크립트
    - 모바일 메뉴 · FAQ 아코디언 · 프로그램 상세 모달
-   - 상담 예약 양식 / 기관 강의 의뢰 양식 (문구 복사 → 카카오톡·전화)
+   - 상담 예약 양식 / 기관 강의 의뢰 양식 (문구 복사 + 카카오톡 채팅방 자동 오픈)
    - 문구 복사 + 토스트 · 스크롤 등장 효과 · 현재 섹션 내비게이션
    ========================================================================== */
 (function () {
@@ -198,9 +198,12 @@
     ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
     ta.style.top = '0';
+    ta.style.left = '0';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
+    try { ta.focus({ preventScroll: true }); } catch (err) { ta.focus(); }
     ta.select();
+    try { ta.setSelectionRange(0, ta.value.length); } catch (err) { /* iOS 대비 */ }
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
     document.body.removeChild(ta);
@@ -359,6 +362,45 @@
     return el ? cleanField(el.value, keepLines) : '';
   }
 
+  /* ---------- 양식 공통: 동기 복사 + 카카오톡 채팅방 자동 오픈 ---------- */
+  var KAKAO_CHAT_URL = 'https://pf.kakao.com/_vDxaRX/chat';
+  var FORM_COPIED_MESSAGE = '문구를 복사했습니다. 카카오톡 채팅방이 열리면 채팅창을 꾹 눌러 붙여넣기·전송해 주세요.';
+  var ORG_COPIED_MESSAGE = FORM_COPIED_MESSAGE + ' 전화로 문의하셔도 됩니다.';
+  var FORM_COPY_FAILED_MESSAGE = '복사가 막혀 있어요. 아래 문구를 길게 눌러 직접 복사한 뒤 카카오톡 채팅방에 붙여넣어 보내 주세요.';
+
+  function setResultMessage(resultEl, message) {
+    if (!resultEl) return;
+    var span = resultEl.querySelector('.booking-result-head span');
+    if (span) span.textContent = message;
+  }
+
+  function copyAndOpenKakao(text, resultEl, copiedMessage, onCopied) {
+    // 1) 동기 복사 — 사용자 제스처(제출 클릭) 안에서 textarea + execCommand('copy')로 먼저 시도
+    var legacyOk = legacyCopy(text);
+    // 2) Clipboard API 병행 (지원 시)
+    var clipboardPromise = null;
+    if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+      try { clipboardPromise = navigator.clipboard.writeText(text); } catch (err) { clipboardPromise = null; }
+    }
+    // 3) 같은 사용자 제스처 안에서 카카오톡 채팅방을 즉시 새 창으로 연다 (팝업 차단 회피)
+    try {
+      window.open(KAKAO_CHAT_URL, '_blank', 'noopener');
+    } catch (err) { /* 차단 시에는 결과 영역의 ‘카카오톡 채널 열기’ 버튼을 사용합니다. */ }
+
+    function report(ok) {
+      setResultMessage(resultEl, ok ? copiedMessage : FORM_COPY_FAILED_MESSAGE);
+      if (typeof onCopied === 'function') onCopied(ok);
+    }
+    if (clipboardPromise && typeof clipboardPromise.then === 'function') {
+      clipboardPromise.then(
+        function () { report(true); },
+        function () { report(legacyOk); }
+      );
+    } else {
+      report(legacyOk);
+    }
+  }
+
   /* ---------- 상담 예약 양식 ---------- */
   var bookingForm = document.getElementById('booking-form');
   var bookingResult = document.getElementById('booking-result');
@@ -396,14 +438,14 @@
     if (bookingOutput) bookingOutput.textContent = text;
     if (bookingResult) bookingResult.hidden = false;
 
-    copyText(text, function (ok) {
+    copyAndOpenKakao(text, bookingResult, FORM_COPIED_MESSAGE, function (ok) {
       showToast(ok
-        ? '신청 내용을 복사했습니다. 카카오톡 1:1 채팅에 붙여넣어 보내 주세요.'
+        ? '신청 내용을 복사했습니다. 열린 카카오톡 채팅방에 붙여넣어 보내 주세요.'
         : '복사가 막혀 있어요. 아래 문구를 길게 눌러 직접 복사해 주세요.');
-      if (bookingResult && bookingResult.scrollIntoView) {
-        bookingResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
-      }
     });
+    if (bookingResult && bookingResult.scrollIntoView) {
+      bookingResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
   }
 
   if (bookingForm) bookingForm.addEventListener('submit', handleBookingSubmit);
@@ -448,14 +490,14 @@
     if (orgOutput) orgOutput.textContent = text;
     if (orgResult) orgResult.hidden = false;
 
-    copyText(text, function (ok) {
+    copyAndOpenKakao(text, orgResult, ORG_COPIED_MESSAGE, function (ok) {
       showToast(ok
-        ? '의뢰 내용을 복사했습니다. 카카오톡 1:1 채팅이나 전화로 보내 주세요.'
+        ? '의뢰 내용을 복사했습니다. 열린 카카오톡 채팅방에 붙여넣어 보내 주세요.'
         : '복사가 막혀 있어요. 아래 문구를 길게 눌러 직접 복사해 주세요.');
-      if (orgResult && orgResult.scrollIntoView) {
-        orgResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
-      }
     });
+    if (orgResult && orgResult.scrollIntoView) {
+      orgResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
   }
 
   if (orgForm) orgForm.addEventListener('submit', handleOrgSubmit);
