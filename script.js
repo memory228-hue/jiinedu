@@ -231,6 +231,57 @@
     });
   });
 
+  /* ---------- 주소 복사 버튼 (data-copy-text) ---------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-copy-text]') : null;
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy-text') || '';
+    if (!text) return;
+    var toastMessage = btn.getAttribute('data-toast') || '복사했습니다.';
+    copyText(text, function (ok) {
+      showToast(ok ? toastMessage : '복사가 되지 않으면 주소를 길게 눌러 직접 복사해 주세요.');
+    });
+  });
+
+  /* ---------- 장면별 바꿔 말하기 위젯 (#scene-guide) ---------- */
+  var sceneBtns = Array.prototype.slice.call(document.querySelectorAll('[data-scene-btn]'));
+  var scenePanes = Array.prototype.slice.call(document.querySelectorAll('[data-scene-pane]'));
+
+  function setScene(index) {
+    sceneBtns.forEach(function (btn, i) {
+      var on = i === index;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    scenePanes.forEach(function (pane, i) {
+      var on = i === index;
+      pane.hidden = !on;
+      pane.classList.remove('is-active');
+      if (on) {
+        // 전환 애니메이션을 다시 재생합니다.
+        void pane.offsetWidth;
+        pane.classList.add('is-active');
+      }
+    });
+  }
+
+  sceneBtns.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('is-active')) return;
+      setScene(i);
+    });
+    btn.addEventListener('keydown', function (e) {
+      var dir = 0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') dir = 1;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') dir = -1;
+      if (!dir) return;
+      e.preventDefault();
+      var next = (i + dir + sceneBtns.length) % sceneBtns.length;
+      sceneBtns[next].focus();
+      setScene(next);
+    });
+  });
+
   /* ---------- 프로그램 상세 모달 ---------- */
   var programModal = document.getElementById('program-modal');
   var programDetails = Array.prototype.slice.call(document.querySelectorAll('.program-detail'));

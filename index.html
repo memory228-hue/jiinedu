@@ -160,52 +160,8 @@
               <span class="plate-brand">JIIN EDUCATION LAB</span>
               <span class="plate-est">EST. 2010</span>
             </figcaption>
-            <div class="hero-plate-inner">
-              <svg class="plate-art" viewBox="0 0 360 440" role="img" aria-label="이해의 깊이를 상징하는 동심원과 펼친 그림책 위로 자라나는 새싹 선화 일러스트">
-                <g fill="none" stroke="#C4B08B">
-                  <circle cx="180" cy="220" r="46" stroke-width="1.3" opacity=".62"/>
-                  <circle cx="180" cy="220" r="78" stroke-width="1.2" opacity=".46"/>
-                  <circle cx="180" cy="220" r="110" stroke-width="1.1" opacity=".32"/>
-                  <circle cx="180" cy="220" r="142" stroke-width="1" opacity=".2"/>
-                  <circle cx="180" cy="220" r="170" stroke-width="1" stroke-dasharray="2 8" opacity=".34"/>
-                </g>
-                <circle cx="180" cy="220" r="30" fill="#C4B08B" opacity=".16"/>
-                <circle cx="180" cy="220" r="30" fill="none" stroke="#C4B08B" stroke-width="1.4"/>
-
-                <!-- sun -->
-                <circle cx="180" cy="144" r="26" fill="#FAF8F3" opacity=".92" stroke="#C4B08B" stroke-width="1.6"/>
-                <g stroke="#C4B08B" stroke-width="1.8" stroke-linecap="round" opacity=".8">
-                  <path d="M180 106v8M180 174v8M142 144h8M210 144h8M153 117l6 6M201 165l6 6M207 117l-6 6M159 165l-6 6"/>
-                </g>
-
-                <!-- sparkles -->
-                <g fill="#C4B08B">
-                  <path d="M70 96q0-6 6-6-6 0-6-6 0 6-6 6 6 0 6 6Z" opacity=".8"/>
-                  <path d="M296 84q0-5 5-5-5 0-5-5 0 5-5 5 5 0 5 5Z" opacity=".68"/>
-                  <path d="M304 250q0-5 5-5-5 0-5-5 0 5-5 5 5 0 5 5Z" opacity=".66"/>
-                  <path d="M56 252q0-5 5-5-5 0-5-5 0 5-5 5 5 0 5 5Z" opacity=".58"/>
-                </g>
-
-                <!-- open book -->
-                <g>
-                  <path d="M46 318C96 288 142 286 180 306V384C142 364 96 362 46 392Z" fill="#FAF8F3" stroke="#EBF0EC" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M314 318C264 288 218 286 180 306V384C218 364 264 362 314 392Z" fill="#FAF8F3" stroke="#EBF0EC" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M180 306v78" stroke="#C4B08B" stroke-width="2" stroke-linecap="round"/>
-                  <g fill="none" stroke="#1B2A4A" stroke-width="1.5" stroke-linecap="round" opacity=".32">
-                    <path d="M66 326c28-14 60-16 92-6M66 342c28-14 60-16 92-6M66 358c22-10 46-12 72-7"/>
-                    <path d="M294 326c-28-14-60-16-92-6M294 342c-28-14-60-16-92-6M294 358c-22-10-46-12-72-7"/>
-                  </g>
-                </g>
-
-                <!-- sprout -->
-                <path d="M180 306c0-36-4-58 0-96" fill="none" stroke="#FAF8F3" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M180 268c-26-5-42-24-44-48 25 4 40 22 44 48Z" fill="#6F8A78"/>
-                <path d="M182 246c26-7 43-26 47-50-25 4-42 22-47 50Z" fill="#C4B08B"/>
-                <path d="M182 216c-14-9-18-24-14-38 13 7 17 21 15 36Z" fill="#8FA896"/>
-                <path d="M184 192c12-7 16-21 13-33-12 6-15 18-14 31Z" fill="#DCD0B6"/>
-
-                <path d="M30 410c84-11 216-11 300 0" fill="none" stroke="#FAF8F3" stroke-width="1.2" opacity=".28"/>
-              </svg>
+            <div class="hero-plate-inner hero-plate-inner--photo">
+              <img class="plate-photo" src="images/hero-parent-child.png" alt="따뜻한 햇살 아래 엄마와 아이가 함께 그림책을 읽는 수채화 일러스트" width="864" height="1152" fetchpriority="high" decoding="async">
             </div>
             <p class="plate-cap">기질을 읽고, 마음을 이해하고, 성장을 설계합니다.</p>
           </figure>
@@ -412,6 +368,110 @@
       </div>
     </section>
 
+    <!-- ================= SCENE GUIDE · 장면별 바꿔 말하기 위젯 ================= -->
+    <section class="section scene-guide" id="scene-guide" aria-labelledby="scene-guide-title">
+      <div class="container">
+        <div class="scene-shell" data-reveal>
+          <div class="scene-head">
+            <p class="eyebrow">SCENE GUIDE · 장면별 바꿔 말하기</p>
+            <h2 id="scene-guide-title">요즘 가장 힘든 장면은<br>어느 쪽인가요?</h2>
+            <p class="scene-lead">버튼을 하나 눌러 보세요. 그 장면에서 무심코 나오기 쉬운 말을, 아이의 기질과 마음에 닿는 말로 바꿔 드립니다.</p>
+          </div>
+
+          <div class="scene-choices" role="group" aria-label="힘든 장면 선택">
+            <button class="scene-choice is-active" type="button" data-scene-btn="0" aria-pressed="true" aria-controls="scene-panel">
+              <span class="scene-choice-no">01</span>
+              <span class="scene-choice-label">공공장소에서 떼쓸 때</span>
+            </button>
+            <button class="scene-choice" type="button" data-scene-btn="1" aria-pressed="false" aria-controls="scene-panel">
+              <span class="scene-choice-no">02</span>
+              <span class="scene-choice-label">등원 전에 울 때</span>
+            </button>
+            <button class="scene-choice" type="button" data-scene-btn="2" aria-pressed="false" aria-controls="scene-panel">
+              <span class="scene-choice-no">03</span>
+              <span class="scene-choice-label">어른 앞에서 인사 안 할 때</span>
+            </button>
+            <button class="scene-choice" type="button" data-scene-btn="3" aria-pressed="false" aria-controls="scene-panel">
+              <span class="scene-choice-no">04</span>
+              <span class="scene-choice-label">숙제하다 폭발할 때</span>
+            </button>
+          </div>
+
+          <div class="scene-panel" id="scene-panel" aria-live="polite">
+            <div class="scene-pane is-active" data-scene-pane="0">
+              <div class="scene-say scene-say--before">
+                <span class="scene-say-label">이렇게 말해 버리기 쉬워요</span>
+                <p class="scene-before">“조용히 해, 창피하게 왜 이래?”</p>
+              </div>
+              <span class="scene-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              </span>
+              <div class="scene-say scene-say--after">
+                <span class="scene-say-label">이렇게 바꿔 말해요</span>
+                <p class="scene-after">“여기서는 목소리를 작게 하자. 밖에 나가서 이야기할까?”</p>
+                <p class="scene-note">(감정은 수용하고 행동 경계는 분명히)</p>
+              </div>
+            </div>
+
+            <div class="scene-pane" data-scene-pane="1" hidden>
+              <div class="scene-say scene-say--before">
+                <span class="scene-say-label">이렇게 말해 버리기 쉬워요</span>
+                <p class="scene-before">“다들 잘 가는데 왜 너만 울어?”</p>
+              </div>
+              <span class="scene-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              </span>
+              <div class="scene-say scene-say--after">
+                <span class="scene-say-label">이렇게 바꿔 말해요</span>
+                <p class="scene-after">“엄마랑 떨어지기 아쉽구나. 오늘 하원하면 간식 같이 먹자.”</p>
+                <p class="scene-note">(분리 불안을 인정하고 재회 시점을 구체적으로)</p>
+              </div>
+            </div>
+
+            <div class="scene-pane" data-scene-pane="2" hidden>
+              <div class="scene-say scene-say--before">
+                <span class="scene-say-label">이렇게 말해 버리기 쉬워요</span>
+                <p class="scene-before">“얼른 인사해야지, 예의 없게!”</p>
+              </div>
+              <span class="scene-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              </span>
+              <div class="scene-say scene-say--after">
+                <span class="scene-say-label">이렇게 바꿔 말해요</span>
+                <p class="scene-after">“지금은 눈맞춤만 해도 괜찮아. 준비되면 손 흔들어 줄까?”</p>
+                <p class="scene-note">(느린 기질은 긴장이 풀릴 시간이 필요)</p>
+              </div>
+            </div>
+
+            <div class="scene-pane" data-scene-pane="3" hidden>
+              <div class="scene-say scene-say--before">
+                <span class="scene-say-label">이렇게 말해 버리기 쉬워요</span>
+                <p class="scene-before">“이것도 못 해? 집중 좀 해!”</p>
+              </div>
+              <span class="scene-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              </span>
+              <div class="scene-say scene-say--after">
+                <span class="scene-say-label">이렇게 바꿔 말해요</span>
+                <p class="scene-after">“한 번에 하려니까 힘들었겠다. 딱 한 줄만 먼저 하고 잠깐 쉬자.”</p>
+                <p class="scene-note">(감정이 가라앉아야 다시 생각할 수 있음)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-cta">
+            <p class="scene-cta-text">이런 장면이 반복된다면 <span class="scene-cta-arrow" aria-hidden="true">→</span>
+              <button class="scene-link" type="button" data-program="coaching" aria-haspopup="dialog">기질 육아코칭</button>
+            </p>
+            <a class="btn scene-kakao" href="https://pf.kakao.com/_vDxaRX/chat" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3.2 5.2l-.8 3 3.4-2.2c.7.1 1.5.2 2.2.2 4.4 0 8-2.9 8-6.4s-3.6-6.2-8-6.2Z"/></svg>
+              카카오톡으로 이 고민 문의하기
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= CORE ================= -->
     <section class="section core" id="core" aria-labelledby="core-title">
       <div class="container">
@@ -604,6 +664,13 @@
           </div>
         </div>
 
+        <figure class="section-visual section-visual--atelier" data-reveal>
+          <div class="section-visual-frame">
+            <img src="images/atelier-watercolor.png" alt="햇살 드는 나무 테이블에서 아이들이 그림책을 곁에 두고 수채화 물감으로 조용히 그리는 지인아틀리에 수업 모습" width="1152" height="864" loading="lazy" decoding="async">
+          </div>
+          <figcaption>그림책을 곁에 두고, 아이들이 자기 마음을 수채화로 그립니다.</figcaption>
+        </figure>
+
         <div class="atelier-features">
           <article class="atelier-card" data-reveal>
             <span class="atelier-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.2 9.5 4.2 12 5.8c2.5-1.6 5.5-1.6 8-.3V19c-2.5-1.3-5.5-1.3-8 .3-2.5-1.6-5.5-1.6-8-.3V5.5Z"/><path d="M12 5.8V19.3"/></svg></span>
@@ -783,6 +850,13 @@
             부모교육 · 교사연수 · 교육기관 출강부터 그림책 강사 양성과정까지. 기관의 대상과 일정에 맞춰 설계한 강의를 찾아갑니다.
           </p>
         </div>
+
+        <figure class="section-visual section-visual--academy" data-reveal>
+          <div class="section-visual-frame">
+            <img src="images/academy-teachers.png" alt="차분한 연구실 테이블에 선생님과 교육자들이 둘러앉아 그림책과 워크북을 보며 이야기 나누는 모습" width="1152" height="864" loading="lazy" decoding="async">
+          </div>
+          <figcaption>그림책과 워크북을 사이에 두고, 현장의 선생님들이 함께 이야기를 나눕니다.</figcaption>
+        </figure>
 
         <div class="academy-grid">
           <article class="academy-card" data-reveal>
@@ -1314,9 +1388,13 @@
             <ul class="contact-list" data-reveal style="--reveal-delay:140ms">
               <li>
                 <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-                <div>
+                <div class="contact-address">
                   <strong>주소</strong>
                   <p>대구광역시 수성구 화랑로2길 107, 3층 303호<br>(만촌동, 조이빌딩)</p>
+                  <button class="addr-copy" type="button" data-copy-text="대구광역시 수성구 화랑로2길 107, 3층 303호 (만촌동, 조이빌딩)" data-toast="주소를 복사했습니다. 지도나 카카오톡에 붙여넣어 보세요.">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+                    주소 복사하기
+                  </button>
                 </div>
               </li>
               <li>
@@ -1454,6 +1532,12 @@
       <p class="footer-copy">© 2026 지인교육연구소 | JIIN EDUCATION LAB</p>
     </div>
   </footer>
+
+  <!-- ================= DESKTOP FLOATING KAKAO ================= -->
+  <a class="kakao-float" href="https://pf.kakao.com/_vDxaRX/chat" target="_blank" rel="noopener" aria-label="카카오톡으로 상담하기 (새 창)">
+    <span class="kakao-float-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5c-4.4 0-8 2.9-8 6.4 0 2.1 1.2 4 3.2 5.2l-.8 3 3.4-2.2c.7.1 1.5.2 2.2.2 4.4 0 8-2.9 8-6.4s-3.6-6.2-8-6.2Z"/></svg></span>
+    <span class="kakao-float-text">카카오톡 상담</span>
+  </a>
 
   <!-- ================= MOBILE FLOATING CTA ================= -->
   <div class="mobile-cta" aria-label="빠른 문의">
