@@ -219,21 +219,9 @@
 
         <div class="about-grid">
           <aside class="director-card" data-reveal aria-label="김은지 대표 프로필 카드">
-            <!-- 사진 교체 슬롯(대표): 아래 .portrait-placeholder 블록을 <img class="portrait-img" src="images/director.jpg" alt="김은지 대표 프로필 사진"> 로 바꾸면 실제 사진으로 바로 교체됩니다. -->
+            <!-- 대표 프로필 사진(2026-12-30 반영): 포스터 원본에서 글자·배경·소품을 제거하고 아이보리 스튜디오 배경으로 보정한 images/director-kimeunji.jpg (3:4, 864×1152) -->
             <div class="portrait-frame" data-photo-slot="director">
-              <span class="slot-badge">PHOTO</span>
-              <div class="portrait-placeholder" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="46" fill="none" stroke="#6F8A78" stroke-width="1.4" opacity=".55"/>
-                  <circle cx="60" cy="60" r="38" fill="none" stroke="#C4B08B" stroke-width="1" opacity=".8"/>
-                  <path d="M60 92V58" stroke="#55705F" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M60 68c-11-2-18-10-20-21 11 2 18 9 20 21Z" fill="#6F8A78"/>
-                  <path d="M61 58c11-3 18-11 20-21-11 2-17 9-20 21Z" fill="#C4B08B"/>
-                  <path d="M60 78c-7-1-11-6-12-13 7 1 10 5 12 13Z" fill="#A9BDAC"/>
-                </svg>
-                <span class="portrait-en">KIM EUNJI</span>
-                <span class="portrait-cap">대표 프로필 사진</span>
-              </div>
+              <img class="photo-img director-img" src="images/director-kimeunji.jpg" alt="지인교육연구소 김은지 대표 프로필 사진" width="864" height="1152" decoding="async">
             </div>
             <div class="director-meta">
               <p class="director-kicker">대표 · DIRECTOR</p>
@@ -1004,7 +992,7 @@
           </article>
         </div>
 
-        <!-- 사진 갤러리 (2026-12-29 실제 현장 사진 6장 반영 · 개인정보 비식별 처리 완료) -->
+        <!-- 사진 갤러리 (2026-12-29 실제 현장 사진 6장 반영 · 2026-12-30 부모교육 특강 사진 1장 추가, 총 7장 · 개인정보 비식별 처리 완료) -->
         <div class="gallery-head" data-reveal>
           <h3>현장 · 자료 · 공간</h3>
           <p>실제 연수 · 아틀리에 · 검사 현장의 사진입니다. 아이와 가정을 식별할 수 있는 정보는 모두 가림 처리했습니다.</p>
@@ -1031,7 +1019,11 @@
             <img class="photo-img" src="images/gallery-report.jpg" alt="햇살 드는 테이블 위 기질맞춤육아코칭 보고서 실물 — 표지에 TEST ADMINISTERED, JTCI 기질 및 성격검사 · PAT2 양육태도 검사 · K-BASC-3 검사·행동평가가 적혀 있고, 우측 상단 성명·검사일·생년월일은 가려 둔 모습" width="1222" height="1198" loading="lazy" decoding="async">
             <p class="photo-cap"><strong>기질맞춤 육아코칭 보고서 실물</strong><span>JTCI · PAT2 · K-BASC-3 결과보고서 (비식별 처리)</span></p>
           </div>
-          <div class="photo-slot photo-slot--wide" data-photo-slot="space" data-reveal style="--reveal-delay:140ms">
+          <div class="photo-slot" data-photo-slot="parent-lecture" data-reveal style="--reveal-delay:140ms">
+            <img class="photo-img" src="images/gallery-parent-lecture.jpg" alt="‘기질을 알면, 육아가 달라집니다’ 부모교육 특강 강의실 — 스크린에 강의 제목 슬라이드가 떠 있고, 테이블마다 STS 6요인 기질검사 검사지가 놓인 모습" width="1050" height="1400" loading="lazy" decoding="async">
+            <p class="photo-cap"><strong>부모교육 특강 · 기질검사 세팅</strong><span>‘기질을 알면, 육아가 달라집니다’ 강의 현장</span></p>
+          </div>
+          <div class="photo-slot" data-photo-slot="space" data-reveal style="--reveal-delay:210ms">
             <img class="photo-img" src="images/gallery-space.jpg" alt="원목 라운드 테이블 위에 TCI 검사 결과지 여러 장과 《알사탕》, 《가만히 들어주었어》, 《절대로 누르면 안 돼!》 등 그림책이 놓인 모습" width="1400" height="670" loading="lazy" decoding="async">
             <p class="photo-cap"><strong>그림책 테이블 · 공간 세팅</strong><span>원목 테이블 위 TCI 검사지와 그림책</span></p>
           </div>

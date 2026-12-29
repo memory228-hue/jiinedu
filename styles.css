@@ -766,6 +766,11 @@ html.js [data-reveal].is-visible {
   inset: 0;
   z-index: 1;
 }
+/* 대표 프로필 사진(2026-12-30): 아치형 세로 프레임(4:4.7)에 얼굴이 우아하게 담기도록 초점 조정 */
+.director-img {
+  object-fit: cover;
+  object-position: center 18%;
+}
 
 .director-meta { padding: 22px 4px 0; }
 .director-kicker {
@@ -2003,6 +2008,9 @@ html.js [data-reveal].is-visible {
 .photo-slot[data-photo-slot="atelier"] .photo-img { object-position: center 18%; }
 .photo-slot[data-photo-slot="activity"] .photo-img { object-position: center 10%; }
 .photo-slot[data-photo-slot="report"] .photo-img { object-position: center 14%; }
+/* 부모교육 특강(2026-12-30, 세로 3:4 사진): 정사각·가로 칸에서 슬라이드 제목과 검사지가 함께 보이도록 상단 초점 */
+.photo-slot[data-photo-slot="parent-lecture"] .photo-img { object-position: center 25%; }
+.photo-slot[data-photo-slot="space"] .photo-img { object-position: center 50%; }
 .photo-placeholder {
   position: absolute;
   inset: 0;
