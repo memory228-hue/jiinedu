@@ -1976,7 +1976,7 @@ html.js [data-reveal].is-visible {
 }
 .photo-slot {
   position: relative;
-  min-height: 230px;
+  min-height: 380px;
   border-radius: 18px;
   border: 1px solid var(--line);
   background: linear-gradient(150deg, #E9EFE9 0%, #F1EEE5 60%, #F3E9DD 100%);
@@ -1984,12 +1984,25 @@ html.js [data-reveal].is-visible {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  box-shadow: 0 12px 28px rgba(19, 30, 54, .07);
 }
 .photo-slot--wide {
   grid-column: span 2;
-  min-height: 300px;
+  min-height: 380px;
   background: linear-gradient(150deg, #E3EBE4 0%, #EFEADF 55%, #F5E8DB 100%);
 }
+.photo-slot .photo-img {
+  z-index: 0;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;
+}
+@media (hover: hover) {
+  .photo-slot:hover .photo-img { transform: scale(1.045); }
+}
+/* 모바일(1열)에서 위·아래가 잘릴 때 사진의 핵심이 남도록 초점 조정 */
+.photo-slot[data-photo-slot="atelier"] .photo-img { object-position: center 18%; }
+.photo-slot[data-photo-slot="activity"] .photo-img { object-position: center 10%; }
+.photo-slot[data-photo-slot="report"] .photo-img { object-position: center 14%; }
 .photo-placeholder {
   position: absolute;
   inset: 0;
@@ -2005,10 +2018,10 @@ html.js [data-reveal].is-visible {
 }
 .photo-cap {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin: 0;
-  padding: 16px 18px;
-  background: linear-gradient(180deg, rgba(250, 248, 243, 0), rgba(250, 248, 243, .88) 55%);
+  padding: 28px 20px 16px;
+  background: linear-gradient(180deg, rgba(250, 248, 243, 0) 0%, rgba(250, 248, 243, .82) 40%, rgba(250, 248, 243, .97) 100%);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -2666,6 +2679,7 @@ html.js [data-reveal].is-visible {
   .academy-cta .btn { width: 100%; }
 
   .gallery { grid-template-columns: 1fr; }
+  .photo-slot { min-height: 260px; }
   .photo-slot--wide { grid-column: auto; min-height: 230px; }
   .channels { grid-template-columns: 1fr 1fr; }
   .award-banner { align-items: flex-start; }

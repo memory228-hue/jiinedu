@@ -1,6 +1,6 @@
-# 🌐 지인교육연구소 | JIIN EDUCATION LAB — 홈페이지 v3
+# 🌐 지인교육연구소 | JIIN EDUCATION LAB — 홈페이지 v3.1
 
-2026-12-29 브랜드 기획안(고급 교육연구소·전문가 브랜드 버전)을 반영한 v2 홈페이지에 **오리지널 수채화 일러스트 3장 · 장면별 바꿔 말하기 위젯 · 카카오톡 상담 플로팅 버튼 · 주소 복사하기**를 통합한 **v3 정적 홈페이지**입니다. 빌드가 필요 없고, `index.html` · `styles.css` · `script.js` 와 `images/` 폴더를 함께 올리면 바로 열립니다.
+2026-12-29 브랜드 기획안(고급 교육연구소·전문가 브랜드 버전)을 반영한 v2 홈페이지에 **오리지널 수채화 일러스트 3장 · 장면별 바꿔 말하기 위젯 · 카카오톡 상담 플로팅 버튼 · 주소 복사하기**를 통합한 **v3 정적 홈페이지**에, 이어서 **실제 현장·자료 사진 6장(개인정보 비식별 처리)**을 갤러리에 반영한 **v3.1**입니다. 빌드가 필요 없고, `index.html` · `styles.css` · `script.js` 와 `images/` 폴더를 함께 올리면 바로 열립니다.
 
 ---
 
@@ -14,10 +14,19 @@
 | `images/hero-parent-child.png` | 히어로 아치 프레임 수채화 일러스트 (3:4, 864×1152) | ✅ 필수 |
 | `images/atelier-watercolor.png` | JIIN ATELIER 섹션 수채화 일러스트 (4:3, 1152×864) | ✅ 필수 |
 | `images/academy-teachers.png` | JIIN ACADEMY 섹션 수채화 일러스트 (4:3, 1152×864) | ✅ 필수 |
+| `images/gallery-lecture.jpg` | 갤러리 `lecture` (넓은 칸) — 부모교육·교사연수 현장 (1400×670) | ✅ 필수 |
+| `images/gallery-atelier.jpg` | 갤러리 `atelier` — 그림책 《욕심 괴물》 지인아틀리에 (1400×1367) | ✅ 필수 |
+| `images/gallery-activity.jpg` | 갤러리 `activity` — 그림책 수업 자료·표현 활동 (1286×1255) | ✅ 필수 |
+| `images/gallery-academy.jpg` | 갤러리 `academy` (넓은 칸) — 기관 출강·세미나실 전경 (1400×670) | ✅ 필수 |
+| `images/gallery-report.jpg` | 갤러리 `report` — 기질맞춤 육아코칭 보고서 실물, 비식별 처리 (1222×1198) | ✅ 필수 |
+| `images/gallery-space.jpg` | 갤러리 `space` (넓은 칸) — 그림책 테이블·TCI 검사지 (1400×670) | ✅ 필수 |
 | `README-DEPLOY.md` | 이 안내문 | ❌ 선택 |
+| `preview-v3-gallery.png` | PC 갤러리 섹션(실제 사진 6장) 클로즈업 검수용 | ❌ 선택 |
 | `preview-v3-desktop-hero.png` | PC 히어로(1440×900) 검수용 | ❌ 선택 |
 | `preview-v3-desktop-full.png` | PC 전체(1440) 검수용 | ❌ 선택 |
-| `preview-v3-mobile.png` | 모바일 첫 화면(390×844) 검수용 | ❌ 선택 |
+| `preview-v3-mobile.png` | 모바일 전체(390px, 갤러리 포함) 검수용 | ❌ 선택 |
+| `preview-v3-mobile-gallery.png` | 모바일 갤러리 영역(390px) 검수용 | ❌ 선택 |
+| `preview-v3-mobile-hero.png` | 모바일 첫 화면(390×844) 검수용 | ❌ 선택 |
 | `preview-v3-scene-widget.png` | 장면별 바꿔 말하기 위젯 영역 검수용 | ❌ 선택 |
 | `preview-v2-*.png` | 이전 버전(v2) 검수 기록 | ❌ 선택 |
 
@@ -41,7 +50,8 @@
 - **카카오 1:1 채팅**: `https://pf.kakao.com/_vDxaRX/chat` — 모든 카카오 링크에 `/chat` 필수
 - **사업자정보**: 사업자등록번호 `798-42-01047` · 통신판매업신고 `2024-대구수성구-0321`
 - **금액 비공개 원칙**: 공개 화면에 원화 금액·수강료·할인·무료 체험 문구를 넣지 않습니다. 비용 안내는 FAQ의 “개별 안내” 원칙 문구로만 안내합니다.
-- **수채화 일러스트 3장 (v3)**: `images/hero-parent-child.png`(히어로 아치 프레임·3:4) · `images/atelier-watercolor.png`(JIIN ATELIER·4:3) · `images/academy-teachers.png`(JIIN ACADEMY·4:3). 직접 생성한 오리지널 일러스트이며 글자·워터마크가 없습니다. 실제 사진용 슬롯(`director` 등)은 그대로 유지합니다.
+- **수채화 일러스트 3장 (v3)**: `images/hero-parent-child.png`(히어로 아치 프레임·3:4) · `images/atelier-watercolor.png`(JIIN ATELIER·4:3) · `images/academy-teachers.png`(JIIN ACADEMY·4:3). 직접 생성한 오리지널 일러스트이며 글자·워터마크가 없습니다. 대표 프로필 사진 슬롯(`director`)은 그대로 유지합니다.
+- **실제 현장 사진 6장 (v3.1, 2026-12-29)**: `images/gallery-*.jpg` — 대표님이 보내신 실제 현장·자료 사진 중 6장을 골라 갤러리(`#showcase`)에 넣었습니다. EXIF 회전 보정 후 메타데이터를 제거하고, 긴 변 최대 1400px·JPEG 품질 86%로 최적화했습니다. 얼굴·성명·검사일·생년월일 등 아이와 가정을 식별할 수 있는 정보는 모두 가림 처리했습니다(상세는 4번 항목).
 - **장면별 바꿔 말하기 위젯 (v3, `#scene-guide`)**: WHY JIIN 다음, JIIN CORE 앞에 배치. 4개 버튼(공공장소에서 떼쓸 때·등원 전에 울 때·어른 앞에서 인사 안 할 때·숙제하다 폭발할 때)을 누르면 ‘이렇게 말해 버리기 쉬워요 → 이렇게 바꿔 말해요’가 부드럽게 전환되고, ‘기질 육아코칭’(상세 모달)과 ‘카카오톡으로 이 고민 문의하기’(→ `/chat`)로 이어집니다.
 - **플로팅 카톡 버튼 (v3)**: 데스크톱(≥769px) 우측 하단 고정 `#FEE500` / `#191919` ‘카카오톡 상담’ 버튼 → `https://pf.kakao.com/_vDxaRX/chat`. 모바일(≤768px)에서는 하단 고정 CTA(`카톡 상담`·`전화`)와 겹치지 않도록 숨깁니다.
 - **주소 복사하기 (v3)**: 오시는 길(`#visit`) 주소 옆 버튼 → 클립보드 복사(+ textarea 폴백) 후 완료 토스트. 복사되는 주소는 `대구광역시 수성구 화랑로2길 107, 3층 303호 (만촌동, 조이빌딩)`.
@@ -60,7 +70,7 @@
 8. **JIIN COUNSELING (`#counseling`)** — 아동 개별상담 · 정서·행동 조절 · 학교 적응 · 자기이해·심리적 회복 · 후속코칭 + 상담 흐름 4단계
 9. **JIIN ACADEMY (`#academy`)** — 수채화 일러스트(`images/academy-teachers.png`) + 부모교육 · 교사연수 · 교육기관 출강(1·4·12회) · 그림책 강사 양성과정(12주·36시간) · 전문가 교육 + `기관 강의 의뢰`
 10. **JIIN RESEARCH (`#research`)** — 아동발달 연구 · 사회정서학습 콘텐츠 · 자체 개발 워크북·교구 + 연구 칼럼 카드 3개(원문 연결 예정)
-11. **SHOWCASE (`#showcase`)** — 비식별화 사례 카드 3개(샘플 표기), 사진 갤러리 슬롯 6칸, 수상 배너, 채널 5개
+11. **SHOWCASE (`#showcase`)** — 비식별화 사례 카드 3개(샘플 표기), 실제 현장 사진 갤러리 6칸(비식별 처리), 수상 배너, 채널 5개
 12. **FAQ (`#faq`)** — 7문항 아코디언 (비용 개별 안내 원칙 포함)
 13. **CONTACT (`#contact`)** — `#booking` 상담 예약 양식(5항목) · `#org-request` 기관 강의 의뢰 양식(기관명·담당자·대상·회차·일정 등) · `#visit` 오시는 길(주소 옆 `주소 복사하기` 버튼) · 사업자정보
 14. **플로팅 버튼** — 데스크톱 우측 하단 노란 `카카오톡 상담` 버튼(≥769px에서만 표시) / 모바일 하단 고정 CTA `카톡 상담` · `전화`
@@ -69,29 +79,34 @@
 
 ## 4. 사진 · 콘텐츠 교체 슬롯
 
-실제 사진이 준비되면 아래 자리표시자(`.portrait-placeholder` / `.photo-placeholder`)를 `<img>` 태그로 바꾸면 바로 반영됩니다. CSS에 `.portrait-img`, `.photo-img` 스타일이 이미 있어 그대로 쓰면 됩니다.
+**v3.1에서 갤러리 6칸은 모두 실제 사진으로 채워졌습니다.** (자리표시자·`PHOTO SLOT` 배지 제거). 이제 사진을 바꿀 때는 각 `.photo-slot` 안 `<img class="photo-img">` 의 `src`·`alt`만 바꾸면 됩니다. 대표 프로필 사진(`director`)만 아직 자리표시자(`.portrait-placeholder`)로 남아 있습니다.
 
-| 슬롯 (`data-photo-slot`) | 위치 | 설명 |
+| 슬롯 (`data-photo-slot`) | 위치 | 지금 들어 있는 사진 (원본 파일) |
 | --- | --- | --- |
-| `director` | ABOUT 대표 카드 | `<img class="portrait-img" src="images/director.jpg" alt="김은지 대표 프로필 사진">` |
-| `lecture` | SHOWCASE 갤러리 (넓은 칸) | 부모교육 · 교사연수 현장 |
-| `atelier` | SHOWCASE 갤러리 | 지인아틀리에 수업 풍경 |
-| `workbook` | SHOWCASE 갤러리 | 자체 개발 워크북 · 교구 |
-| `academy` | SHOWCASE 갤러리 (넓은 칸) | 그림책 강사 양성과정 |
-| `award` | SHOWCASE 갤러리 | 수상 · 기관 협업 |
-| `space` | SHOWCASE 갤러리 (넓은 칸) | 상담실 · 공간 |
+| `director` | ABOUT 대표 카드 | 자리표시자 유지 — `<img class="portrait-img" src="images/director.jpg" alt="김은지 대표 프로필 사진">` |
+| `lecture` | SHOWCASE 갤러리 (넓은 칸) | `gallery-lecture.jpg` — 부모교육·교사연수 현장: 슬라이드 모니터와 그림책 6권 세팅 (원본 `IMG_6475`) |
+| `atelier` | SHOWCASE 갤러리 | `gallery-atelier.jpg` — 그림책으로 여는 마음: 《욕심 괴물》을 든 아틀리에 활동, 얼굴 비노출 (원본 `IMG_8487`) |
+| `activity` | SHOWCASE 갤러리 | `gallery-activity.jpg` — 그림책 수업 자료·표현 활동: 수업 슬라이드와 아이의 그림 (원본 `IMG_6810`) |
+| `academy` | SHOWCASE 갤러리 (넓은 칸) | `gallery-academy.jpg` — 기관 출강·세미나실 전경: 테이블마다 놓인 워크시트와 그림책 (원본 `IMG_6473`) |
+| `report` | SHOWCASE 갤러리 | `gallery-report.jpg` — 기질맞춤 육아코칭 보고서 실물 (원본 `IMG_6440`, 성명·검사일·생년월일 가림) |
+| `space` | SHOWCASE 갤러리 (넓은 칸) | `gallery-space.jpg` — 그림책 테이블·공간 세팅: 원목 테이블 위 TCI 검사지와 그림책 (원본 `IMG_7024`) |
 
 예시 (갤러리 한 칸):
 
 ```html
 <div class="photo-slot photo-slot--wide" data-photo-slot="lecture">
-  <img class="photo-img" src="images/lecture.jpg" alt="부모교육 현장">
-  <p class="photo-cap"><strong>부모교육 · 교사연수 현장</strong><span>강의 · 연수 사진</span></p>
+  <img class="photo-img" src="images/gallery-lecture.jpg" alt="부모교육·교사연수 현장 사진 설명" width="1400" height="670" loading="lazy" decoding="async">
+  <p class="photo-cap"><strong>부모교육 · 교사연수 현장</strong><span>그림책과 슬라이드로 ‘아이의 행동’을 읽는 시간</span></p>
 </div>
 ```
 
-- 사진 파일은 `images/` 폴더에 넣고, 배포할 때 폴더째 업로드합니다. (v3에서 추가된 수채화 일러스트 3장도 같은 `images/` 폴더에 있습니다 — 이 3장은 슬롯이 아니라 완성 이미지입니다.)
-- `slot-badge`(“PHOTO SLOT” 표시)는 실제 사진을 넣으면서 지워 주세요.
+- 사진 파일은 `images/` 폴더에 넣고, 배포할 때 폴더째 업로드합니다. (v3의 수채화 일러스트 3장도 같은 `images/` 폴더에 있습니다 — 이 3장은 슬롯이 아니라 완성 이미지입니다.)
+- 갤러리 칸 크기: PC(1440)에서 넓은 칸 795×380(2.09:1), 보통 칸 389×380(1.02:1)이고 `object-fit: cover`로 채웁니다. 사진을 새로 넣을 때는 이 비율(넓은 칸 2.09:1, 보통 칸 1.02:1)에 맞춰 미리 잘라 두면 잘림이 없습니다. 모바일(≤760px)에서는 넓은 칸 350×230, 보통 칸 350×260으로 표시되며 `atelier`·`activity`·`report` 칸은 모바일에서 핵심이 남도록 `object-position`을 조정해 두었습니다.
+- **개인정보 비식별 처리 내역 (2026-12-29)**:
+  - `gallery-report.jpg` — 보고서 표지 우측 상단의 **성명·검사일·생년월일** 3줄을 종이색 단색 패치로 완전히 덮었습니다(픽셀 복원 불가). 패치 부위를 4배로 확대해 한 글자도 읽히지 않음을 확인했습니다.
+  - `gallery-space.jpg` — TCI 검사 결과지의 이름·실시일 칸을 3.5~5배로 확대 확인한 결과, 초점이 나가 판독되지 않아 원본 그대로 사용했습니다.
+  - `gallery-lecture.jpg`·`gallery-academy.jpg`의 워크시트, `gallery-atelier.jpg`의 배경 메모는 이름 등 개인정보가 없음을 확대 확인했습니다.
+  - 제외한 사진: `IMG_8074`(STS 6요인 기질검사지 — 아동·보호자 실명과 생년월일이 여러 장에 걸쳐 있어 가림 범위가 과도해 **그림책 수업 슬라이드 컷 `IMG_6810`으로 대체**), `IMG_6731`(아동 얼굴 노출), `IMG_8058`(노트북 화면에 실명·점수 노출), `IMG_6952`(웹캠 인물·검사 결과 노출)은 사용하지 않았습니다.
 - 사례 카드 3개는 **샘플 사례**입니다. 실제 사례로 바꿀 때는 반드시 비식별화하고, 섹션 안의 “샘플 사례” 안내 문구도 함께 고쳐 주세요.
 - 연구 칼럼 카드 3개의 “원문 연결 예정”은 실제 글 주소가 생기면 `<a>` 태그로 바꿉니다.
 
@@ -115,7 +130,7 @@
 2. **Settings → Pages** → Deploy from a branch → `main` / `/ (root)` → Save.
 3. (도메인) **Settings → Pages → Custom domain** + DNS에 `A` 4개(185.199.108.153 · .109.153 · .110.153 · .111.153)와 `www CNAME` 추가.
 
-> 이 작업 환경의 `/workspace/jiinedu-deploy/` 로컬 Git 저장소에는 v2 파일이 커밋되어 있습니다. 아직 GitHub 원격 저장소가 없으므로 **push는 하지 않은 상태**입니다. 저장소를 만든 뒤 README 상단 안내대로 원격을 연결해 올리면 됩니다.
+> 이 작업 환경의 `/workspace/jiinedu-deploy/` 로컬 Git 저장소에는 v3.1 파일(실제 현장 사진 6장 포함)이 커밋되어 있습니다. 아직 GitHub 원격 저장소가 없으므로 **push는 하지 않은 상태**입니다. 저장소를 만든 뒤 README 상단 안내대로 원격을 연결해 올리면 됩니다.
 
 ### 추천 도메인
 
@@ -141,6 +156,8 @@
 - [ ] 카카오 빠른 연결 6칩(얼리 기질 · 코어 기질 · 학습 설계 · 사회성/상담 · 전화하기 · 예약하기)이 동작하는가
 - [ ] ATELIER 섹션이 다른 섹션과 다른 파스텔 톤으로 보이는가
 - [ ] 히어로 아치 프레임에 수채화 일러스트(`images/hero-parent-child.png`), ATELIER·ACADEMY 섹션에 일러스트 2장이 각각 보이는가 (3장 모두 `naturalWidth > 0`)
+- [ ] SHOWCASE 갤러리 6칸(`lecture`·`atelier`·`activity`·`academy`·`report`·`space`)에 실제 사진이 보이고 `PHOTO SLOT` 배지가 없는가 (사진 9장 = 일러스트 3 + 갤러리 6 모두 `naturalWidth > 0`)
+- [ ] 갤러리 사진에 아이 얼굴·실명·생년월일 등 개인정보가 보이지 않는가 (보고서 우측 상단 가림 처리 포함)
 - [ ] WHY JIIN 다음·CORE 앞에 `#scene-guide` 위젯이 있고, 4버튼(공공장소에서 떼쓸 때 · 등원 전에 울 때 · 어른 앞에서 인사 안 할 때 · 숙제하다 폭발할 때)을 누르면 바꿔 말하기가 부드럽게 전환되는가
 - [ ] 위젯 아래 `기질 육아코칭`(→ 상세 모달)과 `카카오톡으로 이 고민 문의하기`(→ `/chat`)가 동작하는가
 - [ ] PC(≥769px) 우측 하단 노란 `카카오톡 상담` 플로팅 버튼이 보이고, 모바일(≤768px)에서는 하단 고정 CTA와 겹치는지 않도록 숨겨지는가
@@ -187,4 +204,5 @@
 - **검색 노출**: `index.html`에 제목·설명·OG 메타 태그와 `LocalBusiness` 구조화 데이터(주소·전화·운영시간·수상·채널)가 들어 있습니다.
 - **v1 → v2 주요 변경**: 딥그린·크림·골드 팔레트 → 아이보리·세이지·딥네이비·샴페인, 메뉴 5개 → 영문 7개, 대상 탭(학부모/기관) 제거 → 상시 CTA 2개(`상담 예약`/`기관 강의 의뢰`), 대표 소개를 프로그램보다 앞으로, 차별성 비교표·연혁·5대 전문 영역·사례·갤러리 슬롯·연구 칼럼·기관 의뢰 양식 신설.
 - **v2 → v3 주요 변경**: ① 수채화 일러스트 3장 삽입(히어로 아치 프레임, ATELIER, ACADEMY) ② `#scene-guide` 4버튼 바꿔 말하기 위젯 신설(WHY JIIN 뒤·CORE 앞) ③ PC 우측 하단 노란 `카카오톡 상담` 플로팅 버튼(모바일 숨김) ④ 오시는 길 `주소 복사하기` 버튼(클립보드 + textarea 폴백 + 완료 토스트). 운영시간·전화·카카오 링크·주소·금액 비공개 기준은 v2와 동일하게 유지.
-- **버전**: v3 — 2026-12-29 수채화 일러스트·장면 위젯·플로팅 카톡·주소 복사 통합.
+- **v3 → v3.1 주요 변경 (2026-12-29)**: ① SHOWCASE 갤러리 6칸에 실제 현장 사진 6장 삽입(비식별 처리) ② 갤러리 칸을 380px 높이로 키우고 `object-fit: cover`·둥근 모서리·호버 줌·캡션 그라데이션 보강 ③ 갤러리 제목/안내 문구를 실제 사진 기준으로 수정 ④ 슬롯 이름 `workbook`→`activity`, `award`→`report` ⑤ 검수용 미리보기 갱신(`preview-v3-gallery.png`, `preview-v3-mobile.png` 전체 페이지, `preview-v3-mobile-gallery.png`, `preview-v3-mobile-hero.png`). 운영시간·전화·카카오 링크·주소·금액 비공개·일러스트 3장 기준은 v3와 동일하게 유지.
+- **버전**: v3.1 — 2026-12-29 실제 현장 사진 6장 반영(비식별 처리).
